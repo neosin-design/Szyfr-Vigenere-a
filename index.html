@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interaktywny przewodnik po szyfrze Vigenère'a">
+  <title>Vigenère – Kryptografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Główna nawigacja">
+      <a class="brand" href="#home" aria-label="Vigenère - strona główna">
+        <span class="brand-mark">V</span>
+        <span><strong>VIGENÈRE</strong><small>KRYPTOGRAFIA</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Strona główna</a>
+        <a href="#history">Historia</a>
+        <a href="#theory">Zasada działania</a>
+        <a href="#example">Przykład</a>
+        <a href="#cipher">Szyfrator</a>
+        <a href="#quiz">Zadania</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Przełącz tryb ciemny">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-button palette-button" id="paletteToggle" type="button" aria-label="Otwórz wybór kolorystyki">
+          <span class="palette-dot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <aside class="palette-panel" id="palettePanel" aria-label="Wybór kolorystyki">
+    <div class="palette-heading">
+      <strong>Kolorystyka</strong>
+      <button id="paletteClose" type="button" aria-label="Zamknij panel">&times;</button>
+    </div>
+    <button class="palette-option" type="button" data-theme="cyber"><span class="swatch cyber"></span><span>Cyber Blue</span></button>
+    <button class="palette-option" type="button" data-theme="matrix"><span class="swatch matrix"></span><span>Matrix Green</span></button>
+    <button class="palette-option" type="button" data-theme="royal"><span class="swatch royal"></span><span>Royal Purple</span></button>
+    <button class="palette-option" type="button" data-theme="crimson"><span class="swatch crimson"></span><span>Crimson Red</span></button>
+    <button class="palette-option" type="button" data-theme="minimal"><span class="swatch minimal"></span><span>Minimal White</span></button>
+  </aside>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="cipher-rain" id="cipherRain" aria-hidden="true"></div>
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">POLIALFABETYCZNY PORZĄDEK</span>
+          <h1>SZYFR VIGENÈRE’A<br><span>SZTUKA TAJNEJ KOMUNIKACJI</span></h1>
+          <p>Szyfr Vigenère’a używa zmieniającego się alfabetu podstawieniowego i tajnego słowa-klucza. Przez wieki był uważany za niezwykle trudną do złamania metodę ochrony wiadomości.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#theory">Poznaj szyfr <span>→</span></a>
+            <a class="button button-secondary" href="#cipher">Wypróbuj szyfrator</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Graficzna reprezentacja szyfrowania">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="cipher-core">
+            <span class="core-label">KLUCZ</span>
+            <strong id="heroKey">KRYPTA</strong>
+            <div class="core-line"></div>
+            <span class="core-output" id="heroCipher">MŃPVQE</span>
+          </div>
+          <div class="data-chip chip-a">A <b>→</b> 0</div>
+          <div class="data-chip chip-b">Z <b>→</b> 25</div>
+          <div class="data-chip chip-c">mod 26</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">OD RĘKOPISU DO CYBERPRZESTRZENI</span>
+          <h2>Historia szyfru</h2>
+          <p>Historia metody, która zmieniła sposób myślenia o bezpieczeństwa komunikacji.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <span class="timeline-year">1467</span>
+            <div class="timeline-dot"></div>
+            <div><h3>Geneza polialfabetyczności</h3><p>Leon Battista Alberti jako jeden z pionierów opisał ideę używania wielu alfabetów oraz ruchomego urządzenia szyfrującego.</p></div>
+          </article>
+          <article class="timeline-card reveal">
+            <span class="timeline-year">1586</span>
+            <div class="timeline-dot"></div>
+            <div><h3>Blaise de Vigenère</h3><p>Francuski dyplomata opublikował metodę opartą na kluczu i tablicy alfabetów, znanej dziś jako szyfr Vigenère’a.</p></div>
+          </article>
+          <article class="timeline-card reveal">
+            <span class="timeline-year">XVI–XVIII w.</span>
+            <div class="timeline-dot"></div>
+            <div><h3>„Niełamliwy szyfr”</h3><p>Regulowana zmiana alfabetu ukrywała częste powtórzenia. Metoda przez wiele lat broniła się przed prostymi atakami frekwencyjnymi.</p></div>
+          </article>
+          <article class="timeline-card reveal">
+            <span class="timeline-year">1854</span>
+            <div class="timeline-dot"></div>
+            <div><h3>Kryptoanaliza Kasiski’ego</h3><p>Friedrich Kasiski wykazał, że powtarzające się fragmenty szyfrogramu mogą ujawnić długość klucza i umożliwić analizę.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section theory-section" id="theory">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">MATEMATYKA I KODOWANIE</span>
+          <h2>Zasada działania</h2>
+        </div>
+        <div class="theory-layout">
+          <article class="theory-card reveal">
+            <div class="step-number">01</div>
+            <h3>Szyfr polialfabetyczny</h3>
+            <p>Jeden znak tekstu jawnego może mieć różne odpowiedniki w szyfrogramie. Zmiana zależy od bieżącej pozycji klucza.</p>
+          </article>
+          <article class="theory-card reveal">
+            <div class="step-number">02</div>
+            <h3>Klucz i dopasowanie</h3>
+            <p>Klucz jest powtarzany tak, aby odpowiadać kolejnym literom tekstu. Spacje i znaki interpunkcyjne nie przesuwają klucza.</p>
+          </article>
+          <article class="theory-card reveal">
+            <div class="step-number">03</div>
+            <h3>Tabula recta</h3>
+            <p><em>Tabula recta</em> to kwadrat Vigenère’a: wiersz wskazuje literę jawną, a kolumna literę klucza. Ich przecięcie daje znak szyfrogramu.</p>
+          </article>
+          <article class="theory-card reveal">
+            <div class="step-number">04</div>
+            <h3>Deszyfrowanie</h3>
+            <p>Operacja odwrotna odejmuje przesunięcie klucza od wartości szyfrogramu i ponownie korzysta z reszty modulo 26.</p>
+          </article>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula-card reveal">
+            <h3>Szyfrowanie</h3>
+            <div class="katex-display" id="encryptFormula"></div>
+            <p>Dodajemy wartość litery jawnej i wartość litery klucza.</p>
+          </article>
+          <article class="formula-card reveal">
+            <h3>Deszyfrowanie</h3>
+            <div class="katex-display" id="decryptFormula"></div>
+            <p>Odejmujemy wartość klucza i gwarantujemy wynik z zakresu 0–25.</p>
+          </article>
+        </div>
+        <div class="notation reveal">
+          <span><b>P<sub>i</sub></b> tekst jawny</span>
+          <span><b>C<sub>i</sub></b> szyfrogram</span>
+          <span><b>K<sub>i</sub></b> klucz</span>
+          <span><b>26</b> liczba liter</span>
+        </div>
+        <div class="alphabet-map reveal">
+          <strong>Mapowanie liter:</strong>
+          <span>A=0</span><span>B=1</span><span>C=2</span><span>…</span><span>Z=25</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="example">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">OD TEORII DO SZYFROGRAMU</span>
+          <h2>Praktyczny przykład</h2>
+          <p>Zaszyfrujemy tekst <strong>TAJNAWIADOMOSC</strong> kluczem <strong>KLUCZ</strong>.</p>
+        </div>
+        <div class="example-toolbar reveal">
+          <button type="button" class="button button-primary" id="playExample">▶ Przejdź krok po kroku</button>
+          <button type="button" class="button button-secondary" id="resetExample">Resetuj</button>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="example-table" id="exampleTable">
+            <thead>
+              <tr><th>Pozycja</th><th>Tekst jawny</th><th>Klucz</th><th>P</th><th>K</th><th>Obliczenie</th><th>Wynik</th></tr>
+            </thead>
+            <tbody id="exampleBody"></tbody>
+          </table>
+        </div>
+        <div class="cipher-result reveal">
+          <span>OSTATECZNY SZYFROGRAM</span>
+          <strong>DLDPZGTUFNWZME</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cipher-section" id="cipher">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">NARZĘDZIE EDUKACYJNE</span>
+          <h2>Szyfrator i deszyfrator</h2>
+          <p>Klasyczny wariant działa na literach A–Z. Polskie znaki zostaną znormalizowane.</p>
+        </div>
+        <div class="cipher-panel reveal">
+          <div class="cipher-fields">
+            <label for="messageInput">Tekst do przetworzenia
+              <textarea id="messageInput" rows="5" placeholder="Wpisz wiadomość..."></textarea>
+            </label>
+            <label for="keyInput">Klucz szyfrujący
+              <input id="keyInput" type="text" placeholder="np. KRYPTA" autocomplete="off">
+            </label>
+            <p class="validation" id="cipherValidation" role="status"></p>
+            <div class="cipher-actions">
+              <button type="button" class="button button-primary" id="encryptButton">Zaszyfruj</button>
+              <button type="button" class="button button-secondary" id="decryptButton">Odszyfruj</button>
+              <button type="button" class="button button-ghost" id="clearCipher">Wyczyść</button>
+            </div>
+          </div>
+          <div class="cipher-output">
+            <div class="output-header"><span>WYNIK</span><button type="button" id="copyResult">Kopiuj wynik</button></div>
+            <div id="cipherResult" class="result-box" aria-live="polite">Oczekiwanie na dane...</div>
+            <div class="output-meta">
+              <span id="normalizedInfo">Znaki oczyszczone: —</span>
+              <span id="keyInfo">Klucz: —</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">SAMODZIELNA PRAKTYKA</span>
+          <h2>SPRAWDŹ SWOJĄ WIEDZĘ</h2>
+        </div>
+        <div class="scoreboard reveal" id="scoreboard">
+          <div><strong id="scoreValue">0</strong><span>/ 6 punktów</span></div>
+          <div class="score-progress"><span id="scoreBar"></span></div>
+          <div><strong id="percentValue">0%</strong><span>poprawnych</span></div>
+        </div>
+
+        <div class="exercise-grid">
+          <article class="exercise-card reveal" data-exercise="1" data-points="1">
+            <div class="exercise-header"><span>Zadanie 1</span><span class="difficulty easy">ŁATWY · 1 pkt</span></div>
+            <h3>Zaszyfruj tekst „KOT” kluczem „DOM”.</h3>
+            <label for="answer1">Twoja odpowiedź
+              <input id="answer1" type="text" placeholder="Wpisz szyfrogram">
+            </label>
+            <button type="button" class="button button-primary check-answer" data-exercise="1">Sprawdź odpowiedź</button>
+            <button type="button" class="hint-link" data-hint="hint1">Pokaż podpowiedź</button>
+            <p class="hint" id="hint1">Oblicz osobno dla każdej pary liter: K+D, O+O, T+M.</p>
+            <p class="exercise-feedback" id="feedback1" role="status"></p>
+            <div class="exercise-detail" id="detail1">
+              <strong>Prawidłowy wynik: NCF</strong>
+              <p>K+D=10+3=13 → N; O+O=14+14=28 mod26 → C; T+M=19+12=31 mod26 → F.</p>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal" data-exercise="2" data-points="2">
+            <div class="exercise-header"><span>Zadanie 2</span><span class="difficulty medium">ŚREDNI · 2 pkt</span></div>
+            <h3>Odszyfruj „LXFOPVEFRNHR” kluczem „LEMON”.</h3>
+            <label for="answer2">Tekst odszyfrowany
+              <input id="answer2" type="text" placeholder="Wpisz wynik">
+            </label>
+            <button type="button" class="button button-primary check-answer" data-exercise="2">Sprawdź odpowiedź</button>
+            <button type="button" class="hint-link" data-hint="hint2">Pokaż podpowiedź</button>
+            <p class="hint" id="hint2">Powtarzaj LEMON nad szyfrogramem i odejmuj wartości klucza.</p>
+            <p class="exercise-feedback" id="feedback2" role="status"></p>
+            <div class="exercise-detail" id="detail2">
+              <strong>Prawidłowy wynik: ATTACKATDAWN</strong>
+              <p>L- L = A, X-E = T, F-M = A, O-O = A, P-N = C i tak dalej.</p>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal" data-exercise="3" data-points="3">
+            <div class="exercise-header"><span>Zadanie 3</span><span class="difficulty hard">TRUDNY · 3 pkt</span></div>
+            <h3>Zaszyfruj „BEZPIECZENSTWO” kluczem „TAJNE”.</h3>
+            <label for="answer3">Twoja odpowiedź
+              <input id="answer3" type="text" placeholder="Wpisz szyfrogram">
+            </label>
+            <button type="button" class="button button-primary check-answer" data-exercise="3">Sprawdź odpowiedź</button>
+            <button type="button" class="hint-link" data-hint="hint3">Pokaż podpowiedź</button>
+            <p class="hint" id="hint3">Powtórz klucz: TAJNETAJNETAJ.</p>
+            <p class="exercise-feedback" id="feedback3" role="status"></p>
+            <div class="exercise-detail" id="detail3">
+              <strong>Prawidłowy wynik: UEICMXCIRRLTFB</strong>
+              <div class="mini-table" id="exerciseTable"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="quiz-summary reveal" id="quizSummary" aria-live="polite">
+          <h3>Podsumowanie</h3>
+          <p id="summaryText">Rozwiąż zadania, aby poznać wynik.</p>
+          <button type="button" class="button button-secondary" id="resetQuiz">Rozwiąż ponownie</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="brand footer-brand">
+        <span class="brand-mark">V</span>
+        <span><strong>VIGENÈRE</strong><small>KRYPTOGRAFIA</small></span>
+      </div>
+      <p>Interaktywny przewodnik po szyfrze Vigenère’a — edukacja kryptograficzna dla ciekawych świata.</p>
+      <span id="footerYear"></span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Wróć na górę">↑</button>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
